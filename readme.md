@@ -183,7 +183,8 @@ The trained model was saved using Joblib.
 
 Generated files:
 
-* `xgb_house_price_model.pk1` (joblib file; the notebook also writes `columns.json` when it is run)
+* `xgb_house_price_model.pkl`: the tuned XGBoost model (700 trees, depth 3, learning rate 0.05), fitted on the full training set
+* `columns.json`: the feature columns the model expects
 
 These files can later be used for deployment with Flask or FastAPI.
 
@@ -218,7 +219,8 @@ These files can later be used for deployment with Flask or FastAPI.
 ├── 2_DC_PR_FE.ipynb             # Data cleaning, preprocessing, feature engineering
 ├── 3_BuildModel.ipynb           # Model comparison, tuning, final model
 ├── submission.csv               # Kaggle predictions
-├── xgb_house_price_model.pk1    # Saved model (joblib)
+├── xgb_house_price_model.pkl    # Tuned, fitted XGBoost model (joblib)
+├── columns.json                 # Model feature columns
 └── readme.md
 ```
 
