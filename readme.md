@@ -121,6 +121,21 @@ The following regression algorithms were evaluated.
 
 ### 5. Model Evaluation
 
+Validation results (hold-out split):
+
+| Model | RMSE | R² |
+| --- | --- | --- |
+| **XGBoost** | **23,983** | **0.890** |
+| LightGBM | 24,052 | 0.889 |
+| Random Forest | 24,293 | 0.887 |
+| ElasticNet | 25,040 | 0.880 |
+| Lasso | 26,539 | 0.865 |
+| Ridge | 26,675 | 0.863 |
+| Linear Regression | 26,717 | 0.863 |
+
+XGBoost had the lowest error, so it was tuned and used for the final predictions.
+
+
 The dataset was split into training and validation sets.
 
 Evaluation metrics:
@@ -168,8 +183,7 @@ The trained model was saved using Joblib.
 
 Generated files:
 
-* `xgb_house_price_model.pkl`
-* `columns.json`
+* `xgb_house_price_model.pk1` (joblib file; the notebook also writes `columns.json` when it is run)
 
 These files can later be used for deployment with Flask or FastAPI.
 
@@ -198,15 +212,14 @@ These files can later be used for deployment with Flask or FastAPI.
 
 ```text
 .
-├── train.csv
-├── test.csv
-├── 1_EDA.ipynb
-├── 2_DC_PR_FE.ipynb
-├── 3_Modeling.ipynb
-├── submission.csv
-├── xgb_house_price_model.pkl
-├── columns.json
-└── README.md
+├── train.csv                    # Kaggle training data
+├── test (1).csv                 # Kaggle test data
+├── 1_EDA.ipynb                  # Exploratory data analysis
+├── 2_DC_PR_FE.ipynb             # Data cleaning, preprocessing, feature engineering
+├── 3_BuildModel.ipynb           # Model comparison, tuning, final model
+├── submission.csv               # Kaggle predictions
+├── xgb_house_price_model.pk1    # Saved model (joblib)
+└── readme.md
 ```
 
 ---
@@ -228,7 +241,7 @@ pip install pandas numpy matplotlib seaborn scikit-learn xgboost lightgbm joblib
 ↓
 2_DC_PR_FE.ipynb
 ↓
-3_Modeling.ipynb
+3_BuildModel.ipynb
 ```
 
 4. The final predictions will be saved as:
